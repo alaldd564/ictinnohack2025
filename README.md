@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Career Coach AI — 포트폴리오 기반 커리어 추천
 
-## Getting Started
+포트폴리오나 경험을 입력하면 AI 코치가 대화로 역량을 분석하고, 맞는 채용 공고·대회·학습 로드맵을 추천해 주는 서비스입니다.
+ICT INNOHACK 2025 해커톤에서 만들었습니다. (2025.11)
 
-First, run the development server:
+## 화면 구성
+
+| 경로 | 내용 |
+| --- | --- |
+| `/` | 서비스 소개와 시작 화면 |
+| `/chat` | AI 커리어 코치와 대화, 포트폴리오 파일 불러오기, 오른쪽 패널에 추천 결과(채용 공고 적합도, 대회, 1·3·6개월 로드맵)와 북마크 |
+| `/mypage` | 내 정보와 저장한 추천 목록 |
+
+## 기술
+
+- Next.js 16 (App Router, Turbopack), React, TypeScript
+- Tailwind CSS, shadcn/ui, lucide-react 아이콘
+
+## 실행 방법
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci
+npm run dev        # http://localhost:3000
+npm run build      # 프로덕션 빌드
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 현재 상태와 범위
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- 이 저장소에는 해커톤에서 만든 **프론트엔드**가 들어 있습니다. 채팅 응답과 추천 목록은 화면 흐름을 보여주기 위한 **예시 데이터**로 동작합니다.
+- 추천·분석을 담당하는 백엔드는 이 저장소에 포함되어 있지 않습니다.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 개선 기록
 
-## Learn More
+- 루트에 남아 있던 빈 `app/` 폴더 때문에 Next.js가 `src/app`을 무시해 **빌드 결과에 페이지가 하나도 없던 문제**(404만 생성)를 찾아 수정 → `/`, `/chat`, `/mypage` 정상 생성 확인
+- `package.json`과 `package-lock.json`이 맞지 않아 `npm ci`가 실패하던 문제를 잠금 파일 재생성으로 해결
+- 사용하지 않는 웹폰트 로딩과 존재하지 않는 아이콘 경로를 제거해, 네트워크 없이도 빌드되도록 정리
 
-To learn more about Next.js, take a look at the following resources:
+## 담당
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+김보련 — 백엔드 개발 (ICT INNOHACK 2025 팀 프로젝트)
